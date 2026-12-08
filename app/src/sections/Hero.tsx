@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { ArrowDown, Github, Linkedin, Mail, FileText, Download, Loader2 } from 'lucide-react';
+import { ArrowDown, FolderGit2, Download, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useDownloadCV } from '@/hooks/useCV';
 
@@ -129,14 +129,13 @@ export function Hero() {
         </h1>
 
         <p className="text-lg sm:text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
-          Desarrollador de Software especializado en
-          <span className="text-primary font-semibold"> Frontend</span>,
-          <span className="text-primary font-semibold"> Backend</span>,
-          <span className="text-primary font-semibold"> Cloud</span> y
-          <span className="text-primary font-semibold"> Machine Learning</span>
+          Desarrollador de Software enfocado en
+          <span className="text-primary font-semibold"> aplicaciones full-stack</span>,
+          <span className="text-primary font-semibold"> bases de datos</span> y
+          <span className="text-primary font-semibold"> CI/CD</span>
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-4 mb-12">
+        <div className="flex flex-wrap items-center justify-center gap-4">
           <Button
             size="lg"
             className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-8"
@@ -149,56 +148,27 @@ export function Hero() {
             size="lg"
             variant="outline"
             className="border-primary/50 text-primary hover:bg-primary/10 font-semibold px-8"
-            onClick={() => window.open('https://github.com', '_blank')}
+            onClick={() => document.querySelector('#proyectos')?.scrollIntoView({ behavior: 'smooth' })}
           >
-            <Github className="mr-2 w-4 h-4" />
-            GitHub
+            <FolderGit2 className="mr-2 w-4 h-4" />
+            Ver proyectos
           </Button>
-          <Button
-            size="lg"
-            variant="outline"
-            className="border-accent/50 text-accent hover:bg-accent/10 font-semibold px-8"
-            onClick={downloadCV}
-            disabled={isLoading || !latestCv}
-          >
-            {isLoading ? (
-              <Loader2 className="mr-2 w-4 h-4 animate-spin" />
-            ) : (
-              <Download className="mr-2 w-4 h-4" />
-            )}
-            Descargar CV
-          </Button>
-        </div>
-
-        <div className="flex items-center justify-center gap-6">
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-3 rounded-xl bg-secondary/80 text-muted-foreground hover:text-primary hover:bg-secondary transition-all"
-          >
-            <Github className="w-5 h-5" />
-          </a>
-          <a
-            href="https://linkedin.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-3 rounded-xl bg-secondary/80 text-muted-foreground hover:text-primary hover:bg-secondary transition-all"
-          >
-            <Linkedin className="w-5 h-5" />
-          </a>
-          <a
-            href="mailto:contacto@einerplaza.com"
-            className="p-3 rounded-xl bg-secondary/80 text-muted-foreground hover:text-primary hover:bg-secondary transition-all"
-          >
-            <Mail className="w-5 h-5" />
-          </a>
-          <a
-            href="#"
-            className="p-3 rounded-xl bg-secondary/80 text-muted-foreground hover:text-primary hover:bg-secondary transition-all"
-          >
-            <FileText className="w-5 h-5" />
-          </a>
+          {import.meta.env.VITE_STATIC_BUILD !== "true" && (
+            <Button
+              size="lg"
+              variant="outline"
+              className="border-accent/50 text-accent hover:bg-accent/10 font-semibold px-8"
+              onClick={downloadCV}
+              disabled={isLoading || !latestCv}
+            >
+              {isLoading ? (
+                <Loader2 className="mr-2 w-4 h-4 animate-spin" />
+              ) : (
+                <Download className="mr-2 w-4 h-4" />
+              )}
+              Descargar CV
+            </Button>
+          )}
         </div>
       </div>
 

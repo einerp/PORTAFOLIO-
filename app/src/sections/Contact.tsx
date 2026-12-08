@@ -1,14 +1,13 @@
 import { useState } from 'react';
 import { useInView } from '@/hooks/useInView';
 import { toast } from 'sonner';
-import { Mail, MapPin, Phone, Send, MessageSquare, Github, Linkedin, ExternalLink } from 'lucide-react';
+import { Mail, MapPin, Phone, Send, MessageSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 
 export function Contact() {
   const { ref, isInView } = useInView();
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -16,17 +15,15 @@ export function Contact() {
     message: '',
   });
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simulación de envío
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    
-    toast.success("¡Mensaje enviado! Gracias por contactarme. Te responderé pronto.");
-    
-    setFormData({ name: '', email: '', subject: '', message: '' });
-    setIsSubmitting(false);
+    const subject = encodeURIComponent(`[Portafolio] ${formData.subject}`);
+    const body = encodeURIComponent(
+      `Nombre: ${formData.name}\nCorreo: ${formData.email}\n\n${formData.message}`,
+    );
+
+    window.location.href = `mailto:einerdesarrolladorweb@gmail.com?subject=${subject}&body=${body}`;
+    toast.info('Se abrirá tu aplicación de correo para que revises y envíes el mensaje.');
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -74,10 +71,10 @@ export function Contact() {
                 <div>
                   <h3 className="font-semibold text-foreground">Email</h3>
                   <a
-                    href="mailto:contacto@einerplaza.com"
+                    href="mailto:einerdesarrolladorweb@gmail.com"
                     className="text-sm text-muted-foreground hover:text-primary transition-colors"
                   >
-                    contacto@einerplaza.com
+                    einerdesarrolladorweb@gmail.com
                   </a>
                 </div>
               </div>
@@ -104,37 +101,14 @@ export function Contact() {
             </div>
 
             <div className="pt-6 border-t border-border/50">
-              <h3 className="font-semibold text-foreground mb-4">Redes Sociales</h3>
-              <div className="flex items-center gap-3">
-                <a
-                  href="https://github.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center w-10 h-10 rounded-lg bg-secondary/80 text-muted-foreground hover:text-primary hover:bg-secondary transition-all"
-                >
-                  <Github className="w-5 h-5" />
-                </a>
-                <a
-                  href="https://linkedin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center w-10 h-10 rounded-lg bg-secondary/80 text-muted-foreground hover:text-primary hover:bg-secondary transition-all"
-                >
-                  <Linkedin className="w-5 h-5" />
-                </a>
-                <a
-                  href="mailto:contacto@einerplaza.com"
-                  className="flex items-center justify-center w-10 h-10 rounded-lg bg-secondary/80 text-muted-foreground hover:text-primary hover:bg-secondary transition-all"
-                >
-                  <Mail className="w-5 h-5" />
-                </a>
-                <a
-                  href="#"
-                  className="flex items-center justify-center w-10 h-10 rounded-lg bg-secondary/80 text-muted-foreground hover:text-primary hover:bg-secondary transition-all"
-                >
-                  <ExternalLink className="w-5 h-5" />
-                </a>
-              </div>
+              <h3 className="font-semibold text-foreground mb-4">Contacto directo</h3>
+              <a
+                href="mailto:einerdesarrolladorweb@gmail.com"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-secondary/80 px-4 py-2 text-sm text-muted-foreground hover:text-primary hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors"
+              >
+                <Mail className="w-5 h-5" />
+                Escribir por correo
+              </a>
             </div>
           </div>
 
@@ -209,22 +183,17 @@ export function Contact() {
 
               <Button
                 type="submit"
-                disabled={isSubmitting}
                 className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
                 size="lg"
               >
-                {isSubmitting ? (
-                  <span className="flex items-center gap-2">
-                    <span className="animate-spin rounded-full h-4 w-4 border-2 border-current border-t-transparent" />
-                    Enviando...
-                  </span>
-                ) : (
-                  <span className="flex items-center gap-2">
-                    Enviar mensaje
-                    <Send className="w-4 h-4" />
-                  </span>
-                )}
+                <span className="flex items-center gap-2">
+                  Preparar correo
+                  <Send className="w-4 h-4" />
+                </span>
               </Button>
+              <p className="text-xs text-muted-foreground text-center">
+                Se abrirá tu aplicación de correo; revisa el mensaje y confirma el envío allí.
+              </p>
             </form>
           </div>
         </div>

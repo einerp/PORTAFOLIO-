@@ -1,7 +1,10 @@
 import { trpc } from "@/providers/trpc";
 
 export function useDownloadCV() {
-  const { data: latestCv, isLoading } = trpc.cv.getLatest.useQuery();
+  const isStaticBuild = import.meta.env.VITE_STATIC_BUILD === "true";
+  const { data: latestCv, isLoading } = trpc.cv.getLatest.useQuery(undefined, {
+    enabled: !isStaticBuild,
+  });
 
   const downloadCV = () => {
     if (!latestCv) return;

@@ -6,7 +6,6 @@ const navLinks = [
   { href: '#sobre-mi', label: 'Sobre Mí' },
   { href: '#habilidades', label: 'Habilidades' },
   { href: '#proyectos', label: 'Proyectos' },
-  { href: '#certificaciones', label: 'Certificaciones' },
   { href: '#contacto', label: 'Contacto' },
 ];
 

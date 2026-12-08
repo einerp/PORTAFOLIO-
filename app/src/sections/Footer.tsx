@@ -1,4 +1,4 @@
-import { Heart, Code2, Github, Linkedin, ArrowUp, FileText } from 'lucide-react';
+import { Heart, Code2, ArrowUp, FileText } from 'lucide-react';
 import { Link } from 'react-router';
 
 export function Footer() {
@@ -20,29 +20,15 @@ export function Footer() {
           </p>
 
           <div className="flex items-center gap-4">
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
-            >
-              <Github className="w-4 h-4" />
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
-            >
-              <Linkedin className="w-4 h-4" />
-            </a>
-            <Link
-              to="/cv-admin"
-              className="text-muted-foreground hover:text-primary transition-colors"
-              title="Gestionar CVs"
-            >
-              <FileText className="w-4 h-4" />
-            </Link>
+            {import.meta.env.VITE_STATIC_BUILD !== "true" && (
+              <Link
+                to="/cv-admin"
+                className="text-muted-foreground hover:text-primary transition-colors"
+                title="Gestionar CVs"
+              >
+                <FileText className="w-4 h-4" />
+              </Link>
+            )}
             <button
               onClick={scrollToTop}
               className="p-2 rounded-lg bg-secondary/80 text-muted-foreground hover:text-primary hover:bg-secondary transition-all"
