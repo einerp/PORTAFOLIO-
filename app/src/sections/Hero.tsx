@@ -153,7 +153,23 @@ export function Hero() {
             <FolderGit2 className="mr-2 w-4 h-4" />
             Ver proyectos
           </Button>
-          {import.meta.env.VITE_STATIC_BUILD !== "true" && (
+          {import.meta.env.VITE_STATIC_BUILD === "true" ? (
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="border-accent/50 text-accent hover:bg-accent/10 font-semibold px-8"
+            >
+              <a
+                href={`${import.meta.env.BASE_URL}cv/Einer-Plaza-CV.pdf`}
+                download="Einer-Plaza-CV.pdf"
+                aria-label="Descargar hoja de vida en PDF"
+              >
+                <Download className="mr-2 w-4 h-4" />
+                Descargar CV
+              </a>
+            </Button>
+          ) : (
             <Button
               size="lg"
               variant="outline"
