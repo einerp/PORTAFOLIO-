@@ -1,30 +1,18 @@
 import { useInView } from '@/hooks/useInView';
-import { ExternalLink, FolderGit2, ShoppingCart, UtensilsCrossed, Image, Smartphone } from 'lucide-react';
+import { ExternalLink, FolderGit2, ShoppingCart, Smartphone } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 const projects = [
   {
-    title: 'SIGR — Sistema Integral de Gestión de Restaurantes',
-    category: 'Aplicación web full-stack',
+    title: 'Mesa Lista — Sistema de Restaurante Web & Móvil',
+    category: 'Plataforma multiplataforma · Web + Android',
     description:
-      'Sistema con acceso administrativo, punto de venta, inventario, facturación, clientes, contabilidad y reportes. Incluye almacenamiento de imágenes y un pipeline de calidad antes del despliegue.',
-    tags: ['Node.js', 'Express', 'JavaScript', 'PostgreSQL', 'Supabase', 'GitHub Actions'],
-    image: 'projects/sigr-dashboard.png',
-    imageAlt: 'Panel principal del sistema SIGR con indicadores y módulos de gestión',
-    demo: 'https://sigr-actualizado.vercel.app',
-    demoLabel: 'Ver demostración',
-    icon: UtensilsCrossed,
-  },
-  {
-    title: 'Mesa Lista — Restaurante y pipeline CI/CD',
-    category: 'Proyecto académico · Gestión del Software',
-    description:
-      'Aplicación para administrar categorías, productos, ventas e inventario. Incorpora autenticación por usuario, facturación transaccional, comprobantes imprimibles, pruebas automatizadas y validación de staging antes de producción.',
-    tags: ['Node.js', 'JavaScript', 'Vite', 'Bootstrap', 'Supabase', 'CI/CD'],
+      'Sistema integral para restaurantes con punto de venta (POS), tirilla térmica 58/80 mm, mesas, comandas en tiempo real, monitor de cocina (KDS), meseros, comisiones, contabilidad con impuestos por pagar y reportes. Incluye app móvil Flutter conectada a Supabase Realtime con pagos Wompi y ePayco.',
+    tags: ['JavaScript', 'Vite', 'Bootstrap', 'Flutter', 'Supabase Realtime', 'CI/CD'],
     image: 'projects/mesa-lista-pos.png',
     imageAlt: 'Punto de venta de Mesa Lista con productos y carrito de compra',
-    demo: 'projects/mesa-lista-pos.png',
-    demoLabel: 'Ver captura completa',
+    demo: 'https://aa-2-pipeline-sistema-restaurante.vercel.app',
+    demoLabel: 'Ver demostración',
     icon: ShoppingCart,
   },
   {
@@ -111,12 +99,12 @@ export function Projects() {
                 </div>
 
                 <a
-                  href={project.demo.startsWith('http') ? project.demo : `${import.meta.env.BASE_URL}${project.demo}`}
+                  href={project.demo}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-primary/50 px-5 py-2 text-sm font-semibold text-primary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors w-fit"
                 >
-                  {project.demo.startsWith('http') ? <ExternalLink className="w-4 h-4" /> : <Image className="w-4 h-4" />}
+                  <ExternalLink className="w-4 h-4" />
                   {project.demoLabel}
                 </a>
               </div>
