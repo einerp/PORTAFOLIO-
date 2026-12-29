@@ -1,19 +1,54 @@
+import { useState } from 'react';
 import { useInView } from '@/hooks/useInView';
 import { ExternalLink, FolderGit2, ShoppingCart, Smartphone } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 
-const projects = [
+interface ProjectGalleryItem {
+  src: string;
+  label: string;
+  isMobile?: boolean;
+}
+
+interface ProjectItem {
+  title: string;
+  category: string;
+  description: string;
+  tags: string[];
+  image: string;
+  imageAlt: string;
+  demo: string;
+  demoLabel: string;
+  icon: typeof ShoppingCart;
+  gallery: ProjectGalleryItem[];
+}
+
+const projects: ProjectItem[] = [
   {
     title: 'Mesa Lista — Sistema de Restaurante Web & Móvil',
     category: 'Plataforma multiplataforma · Web + Android',
     description:
       'Sistema integral para restaurantes con punto de venta (POS), tirilla térmica 58/80 mm, mesas, comandas en tiempo real, monitor de cocina (KDS), meseros, comisiones, contabilidad con impuestos por pagar y reportes. Incluye app móvil Flutter conectada a Supabase Realtime con pagos Wompi y ePayco.',
     tags: ['JavaScript', 'Vite', 'Bootstrap', 'Flutter', 'Supabase Realtime', 'CI/CD'],
-    image: 'projects/mesa-lista-pos.png',
-    imageAlt: 'Punto de venta de Mesa Lista con productos y carrito de compra',
+    image: 'projects/mesa-lista-platform.png',
+    imageAlt: 'Mesa Lista en versión Web y App móvil Android Flutter funcionando en tiempo real',
     demo: 'https://aa-2-pipeline-sistema-restaurante.vercel.app',
     demoLabel: 'Ver demostración',
     icon: ShoppingCart,
+    gallery: [
+      { src: 'projects/mesa-lista-platform.png', label: 'Plataforma integrada Web + App móvil Android' },
+      { src: 'projects/mesa-lista-web-resumen.jpg', label: 'Web — Panel Resumen en vivo (Realtime)' },
+      { src: 'projects/mesa-lista-pos.png', label: 'Web — Punto de Venta (POS)' },
+      { src: 'projects/mesa-lista-factura.png', label: 'Web — Tirilla POS 58/80 mm y WhatsApp' },
+      { src: 'projects/mesa-lista-app-mesas.jpg', label: 'App Android (Flutter) — Gestión de Mesas', isMobile: true },
+      { src: 'projects/mesa-lista-app-comandas.jpg', label: 'App Android (Flutter) — Comandas en tiempo real', isMobile: true },
+    ],
   },
   {
     title: 'TechStore — E-Commerce Web & App Admin Móvil',
@@ -26,11 +61,15 @@ const projects = [
     demo: 'https://tienda-virtual-381b0.web.app',
     demoLabel: 'Ver demostración',
     icon: Smartphone,
+    gallery: [
+      { src: 'projects/techstore-platform.jpg', label: 'TechStore Web + App móvil administrativa Flutter' },
+    ],
   },
 ];
 
 export function Projects() {
   const { ref, isInView } = useInView();
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   return (
     <section id="proyectos" className="relative py-20 lg:py-32 section-padding">
@@ -98,20 +137,65 @@ export function Projects() {
                   ))}
                 </div>
 
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-primary/50 px-5 py-2 text-sm font-semibold text-primary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors w-fit"
-                >
-                  <ExternalLink className="w-4 h-4" />
-                  {project.demoLabel}
-                </a>
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-primary/50 px-5 py-2 text-sm font-semibold text-primary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors w-fit"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    {project.demoLabel}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(project)}
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-secondary/60 px-4 py-2 text-sm font-semibold text-foreground hover:border-primary/40 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors w-fit"
+                  >
+                    <Smartphone className="w-4 h-4 text-primary" />
+                    Capturas Web y App
+                  </button>
+                </div>
               </div>
             </article>
           ))}
         </div>
       </div>
+
+      <Dialog open={Boolean(selectedProject)} onOpenChange={(open) => { if (!open) setSelectedProject(null); }}>
+        <DialogContent className="sm:max-w-4xl max-h-[88vh] overflow-y-auto">
+          {selectedProject && (
+            <>
+              <DialogHeader>
+                <DialogTitle>{selectedProject.title}</DialogTitle>
+                <DialogDescription>
+                  Capturas reales de la plataforma Web y la aplicación móvil Android (Flutter).
+                </DialogDescription>
+              </DialogHeader>
+              <div className="grid sm:grid-cols-2 gap-4 mt-2">
+                {selectedProject.gallery.map((item) => (
+                  <figure
+                    key={item.src}
+                    className="rounded-xl border border-border bg-secondary/30 p-3 flex flex-col gap-2"
+                  >
+                    <div className="rounded-lg overflow-hidden bg-background flex items-center justify-center">
+                      <img
+                        src={`${import.meta.env.BASE_URL}${item.src}`}
+                        alt={item.label}
+                        className={item.isMobile ? 'max-h-[420px] w-auto object-contain mx-auto' : 'w-full h-auto object-cover'}
+                        loading="lazy"
+                      />
+                    </div>
+                    <figcaption className="text-xs font-medium text-muted-foreground text-center">
+                      {item.label}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }
