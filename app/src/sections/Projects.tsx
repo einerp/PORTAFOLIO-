@@ -1,5 +1,5 @@
 import { useInView } from '@/hooks/useInView';
-import { ExternalLink, FolderGit2, ShoppingCart, UtensilsCrossed, Image } from 'lucide-react';
+import { ExternalLink, FolderGit2, ShoppingCart, UtensilsCrossed, Image, Smartphone } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 const projects = [
@@ -26,6 +26,18 @@ const projects = [
     demo: 'projects/mesa-lista-pos.png',
     demoLabel: 'Ver captura completa',
     icon: ShoppingCart,
+  },
+  {
+    title: 'TechStore — E-Commerce Web & App Admin Móvil',
+    category: 'Plataforma multiplataforma · Web + Android',
+    description:
+      'Tienda tecnológica en línea con catálogo en tiempo real, pasarela de pagos ePayco, rastreo visual de pedidos, reseñas, favoritos y facturación tipo tirilla POS. Incluye app móvil Flutter para control de inventario, despachos y facturas con actualizaciones OTA vía Shorebird y pipeline CI/CD de seguridad.',
+    tags: ['JavaScript', 'Flutter', 'Firebase', 'Firestore', 'Shorebird OTA', 'ePayco', 'GitHub Actions'],
+    image: 'projects/techstore-platform.jpg',
+    imageAlt: 'Tienda web TechStore y aplicación móvil administrativa Flutter con inventario y tirilla POS',
+    demo: 'https://tienda-virtual-381b0.web.app',
+    demoLabel: 'Ver demostración',
+    icon: Smartphone,
   },
 ];
 
