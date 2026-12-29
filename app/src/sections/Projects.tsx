@@ -62,7 +62,12 @@ const projects: ProjectItem[] = [
     demoLabel: 'Ver demostración',
     icon: Smartphone,
     gallery: [
-      { src: 'projects/techstore-platform.jpg', label: 'TechStore Web + App móvil administrativa Flutter' },
+      { src: 'projects/techstore-platform.jpg', label: 'Plataforma integrada Web + App móvil Android' },
+      { src: 'projects/techstore-app-login.jpg', label: 'App Android (Flutter) — Inicio de Sesión Admin', isMobile: true },
+      { src: 'projects/techstore-app-dashboard.jpg', label: 'App Android (Flutter) — Dashboard, Facturas y Stock Bajo', isMobile: true },
+      { src: 'projects/techstore-app-productos.jpg', label: 'App Android (Flutter) — Catálogo de Productos', isMobile: true },
+      { src: 'projects/techstore-app-inventario.jpg', label: 'App Android (Flutter) — Control de Inventario en tiempo real', isMobile: true },
+      { src: 'projects/techstore-app-pedidos.jpg', label: 'App Android (Flutter) — Control de Pedidos y Factura', isMobile: true },
     ],
   },
 ];
