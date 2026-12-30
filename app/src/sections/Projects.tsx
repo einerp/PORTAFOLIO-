@@ -34,11 +34,11 @@ const projects: ProjectItem[] = [
     title: 'Mesa Lista — Sistema de Restaurante Web & Móvil',
     category: 'Plataforma multiplataforma · Web + Android',
     description:
-      'Sistema integral para restaurantes con punto de venta (POS), tirilla térmica 58/80 mm, mesas, comandas en tiempo real, monitor de cocina (KDS), meseros, comisiones, contabilidad con impuestos por pagar y reportes. Incluye app móvil Flutter conectada a Supabase Realtime con pagos Wompi y ePayco.',
+      'Sistema integral para restaurantes con punto de venta (POS), tirilla térmica 58/80 mm, mesas, comandas en tiempo real, monitor de cocina (KDS), meseros, comisiones, contabilidad con impuestos por pagar, antifraude por SMS para transferencias y reportes. Incluye app móvil Flutter conectada a Supabase Realtime con pagos Wompi y ePayco.',
     tags: ['JavaScript', 'Vite', 'Bootstrap', 'Flutter', 'Supabase Realtime', 'CI/CD'],
     image: 'projects/mesa-lista-platform.png',
     imageAlt: 'Mesa Lista en versión Web y App móvil Android Flutter funcionando en tiempo real',
-    demo: 'https://aa-2-pipeline-sistema-restaurante.vercel.app',
+    demo: 'https://sistema-de-restaurante.vercel.app',
     demoLabel: 'Ver demostración',
     icon: ShoppingCart,
     gallery: [
