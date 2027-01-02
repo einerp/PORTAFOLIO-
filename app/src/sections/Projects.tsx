@@ -38,7 +38,7 @@ const projects: ProjectItem[] = [
     tags: ['JavaScript', 'Vite', 'Bootstrap', 'Flutter', 'Supabase Realtime', 'CI/CD'],
     image: 'projects/mesa-lista-platform.png',
     imageAlt: 'Mesa Lista en versión Web y App móvil Android Flutter funcionando en tiempo real',
-    demo: 'https://sistema-de-restaurante.vercel.app',
+    demo: 'https://aa-2-pipeline-sistema-restaurante.vercel.app',
     demoLabel: 'Ver demostración',
     icon: ShoppingCart,
     gallery: [
